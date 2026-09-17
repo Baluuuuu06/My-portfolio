@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-accent: #0071e3;
+  --color-glass-dark: rgba(0, 0, 0, 0.5);
+  --color-glass-light: rgba(255, 255, 255, 0.5);
+}
+
+@layer base {
+  :root {
+    /* Premium Light Mode */
+    --bg: #fdfdfd;
+    --bg-secondary: #f4f4f5;
+    --text-primary: #111113;
+    --text-secondary: #71717a;
+    --accent: #3b82f6;
+    --accent-glow: rgba(59, 130, 246, 0.4);
+    --border: rgba(0, 0, 0, 0.08);
+    --glass-bg: rgba(255, 255, 255, 0.6);
+    --glass-border: rgba(0, 0, 0, 0.06);
+    --spotlight: rgba(0, 0, 0, 0.03);
+    
+    /* Apple SF Pro equivalent on web */
+    --font-apple: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  .dark {
+    /* Deep Premium Dark Mode */
+    --bg: #050505;
+    --bg-secondary: #0a0a0f;
+    --text-primary: #ffffff;
+    --text-secondary: #888891;
+    --accent: #5e6ad2;
+    --accent-glow: rgba(94, 106, 210, 0.4);
+    --border: rgba(255, 255, 255, 0.08);
+    --glass-bg: rgba(10, 10, 15, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.06);
+    --spotlight: rgba(255, 255, 255, 0.05);
+  }
+
+  body {
+    @apply bg-[var(--bg)] text-[var(--text-primary)] antialiased overflow-x-hidden transition-colors duration-500;
+    font-family: var(--font-apple);
+    letter-spacing: -0.02em; /* Tighter letter spacing for premium look */
+  }
+
+  /* Lenis smooth scrolling base styles */
+  html.lenis {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  .lenis.lenis-scrolling iframe {
+    pointer-events: none;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Selection */
+::selection {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* Animations */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
