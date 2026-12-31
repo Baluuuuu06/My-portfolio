@@ -6,20 +6,32 @@ const projects = [
   {
     title: 'SkillAura',
     subtitle: 'AI Powered Learning Platform',
-    description: 'A revolutionary SaaS platform utilizing advanced LLMs to generate personalized learning roadmaps, recommend resources, and track progress dynamically.',
+    description: 'A learning dashboard with roadmaps, quizzes, progress analytics, gamification, and personalized recommendations.',
     tech: ['React', 'Flask', 'MongoDB', 'Vercel'],
     color: '#1d1d1f', // Dark Gray
     image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1200&auto=format&fit=crop',
-    demoLink: 'https://skill-aura-frontend.vercel.app/'
+    demoLink: 'https://skill-aura-frontend.vercel.app/',
+    repoLink: 'https://github.com/Baluuuuu06/LearningPathDashboard'
   },
   {
     title: 'Fake Account Detection',
-    subtitle: 'Machine Learning Dashboard',
-    description: 'An interactive analytics dashboard built with Python and Flask. Uses Random Forest classifiers to detect anomalies and fake profiles across social graphs with 98% accuracy.',
-    tech: ['Python', 'Machine Learning', 'Flask', 'Analytics'],
+    subtitle: 'Account Risk Analysis',
+    description: 'A Flask dashboard for investigating suspicious social profiles using explainable risk scores based on account age, activity, comment keywords and engagement.',
+    tech: ['Python', 'Flask', 'SQLite', 'Risk Analysis'],
     color: '#86868b', // Light Gray
     image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop',
-    demoLink: 'https://fake-account-detection-brown.vercel.app/'
+    demoLink: 'https://fake-account-detection-brown.vercel.app/',
+    repoLink: 'https://github.com/Baluuuuu06/FakeAccountDetection'
+  },
+  {
+    title: 'FoodGuard AI',
+    subtitle: 'Evidence-Verified Complaint Resolution',
+    description: 'A multilingual food-safety complaint system that validates evidence, extracts document text, evaluates risk and supports automated resolutions with human review for high-risk cases.',
+    tech: ['Python', 'Flask', 'React', 'SQLite', 'Ollama', 'OCR'],
+    color: '#315e49',
+    image: 'https://raw.githubusercontent.com/Baluuuuu06/FoodGuard---An-Evidence-Verified-Multilingual-Complaint-Resolution-using-AI/main/docs/screenshots/branding_01_landing.png',
+    demoLink: '',
+    repoLink: 'https://github.com/Baluuuuu06/FoodGuard---An-Evidence-Verified-Multilingual-Complaint-Resolution-using-AI'
   }
 ];
 
@@ -37,7 +49,7 @@ export function Projects() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="text-4xl md:text-6xl font-bold tracking-tight"
           >
-            The most advanced <span className="text-[var(--text-secondary)]">pro portfolio</span> ever.
+            Selected <span className="text-[var(--text-secondary)]">Projects</span>
           </motion.h2>
         </div>
 
@@ -70,14 +82,14 @@ export function Projects() {
                 </div>
                 
                 <div className="flex gap-4">
-                  <MagneticButton 
-                    onClick={() => project.demoLink && window.open(project.demoLink, '_blank')}
+                  {project.demoLink && <MagneticButton 
+                    onClick={() => window.open(project.demoLink, '_blank', 'noopener,noreferrer')}
                     className="px-6 py-3 rounded-full bg-[var(--text-primary)] text-[var(--bg)] font-medium hover:scale-105 transition-transform z-10"
                   >
                     Live Demo
-                  </MagneticButton>
-                  <MagneticButton className="px-6 py-3 rounded-full border border-[var(--glass-border)] hover:bg-[var(--glass-bg)] glass-panel transition-colors text-[var(--text-primary)] z-10">
-                    Case Study
+                  </MagneticButton>}
+                  <MagneticButton onClick={() => window.open(project.repoLink, '_blank', 'noopener,noreferrer')} className="px-6 py-3 rounded-full border border-[var(--glass-border)] hover:bg-[var(--glass-bg)] glass-panel transition-colors text-[var(--text-primary)] z-10">
+                    View Source
                   </MagneticButton>
                 </div>
               </motion.div>
