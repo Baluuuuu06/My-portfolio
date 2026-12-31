@@ -1,32 +1,33 @@
-# React + TypeScript + Vite
+# Portfolio frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+This is the React + TypeScript + Vite application powering [Bala Subrahmanyam Pasumarty's portfolio](https://my-portfolio-cdxs.vercel.app/).
 
-Currently, two official plugins are available:
+For the project overview, featured projects and overall structure, start with the [repository README](../README.md).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Development
 
-## React Compiler
+Use Node.js 22.12+ (or 24) and npm. From the `frontend/` directory:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm ci
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Checks
+
+| Command | Purpose |
+| --- | --- |
+| `npm run build` | TypeScript project build and Vite production bundle |
+| `npm run preview` | Serve the built application locally |
+| `npm run lint` | Oxlint |
+
+## Where to edit
+
+- `src/sections/Projects.tsx` — project showcase, verified descriptions and repository/demo links.
+- `src/sections/Skills.tsx` — skills displayed on the portfolio.
+- `src/sections/Contact.tsx` — contact interface and service integration.
+- `src/components/LenisProvider.tsx` — smooth scrolling and lifecycle management.
+- `src/context/ThemeContext.tsx` — theme state.
+- `index.html` — document title and description metadata.
+
+Keep project claims evidence-based, maintain responsive layouts and respect existing motion/accessibility preferences. Validate UI changes at desktop and mobile sizes and run the production build before merging. Never commit real contact-service secrets.
