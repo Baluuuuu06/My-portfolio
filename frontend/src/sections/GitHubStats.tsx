@@ -2,19 +2,24 @@ import { useEffect, useState, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 
 export function GitHubStats() {
-  const [stats, setStats] = useState<any>(null);
+  const [stats, setStats] = useState<{ repos: number; followers: number } | null>(null);
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   useEffect(() => {
-    // In a production environment, this would fetch from a Flask backend API endpoint 
-    // to avoid rate limits, but for demonstration we mock the highly-styled bento box.
-    setStats({
-      followers: 124,
-      stars: 45,
-      repos: 28,
-      contributions: 1042
-    });
+    const controller = new AbortController();
+    fetch('https://api.github.com/users/Baluuuuu06', { signal: controller.signal })
+      .then(response => {
+        if (!response.ok) throw new Error('GitHub stats unavailable');
+        return response.json();
+      })
+      .then(data => {
+        if (typeof data.public_repos === 'number' && typeof data.followers === 'number') {
+          setStats({ repos: data.public_repos, followers: data.followers });
+        }
+      })
+      .catch(() => {});
+    return () => controller.abort();
   }, []);
 
   return (
@@ -43,19 +48,10 @@ export function GitHubStats() {
             className="md:col-span-2 md:row-span-2 rounded-3xl bg-[var(--bg-secondary)] border border-[var(--border)] p-8 flex flex-col justify-between"
           >
             <div>
-              <h3 className="text-xl font-medium text-[var(--text-primary)] mb-2">Contribution Graph</h3>
-              <p className="text-[var(--text-secondary)]">1,042 contributions in the last year</p>
+              <h3 className="text-xl font-medium text-[var(--text-primary)] mb-2">GitHub Profile</h3>
+              <p className="text-[var(--text-secondary)]">Browse public repositories and contribution activity directly on GitHub.</p>
             </div>
-            {/* Mock Graph */}
-            <div className="w-full flex gap-1 h-32 items-end mt-8">
-              {[...Array(40)].map((_, i) => (
-                <div 
-                  key={i} 
-                  className="flex-1 rounded-sm bg-[var(--text-primary)] opacity-[0.15]" 
-                  style={{ height: `${Math.max(10, Math.random() * 100)}%` }}
-                />
-              ))}
-            </div>
+            <a href="https://github.com/Baluuuuu06" target="_blank" rel="noopener noreferrer" className="underline text-[var(--text-primary)]">View GitHub profile</a>
           </motion.div>
 
           {/* Stats Cards */}
@@ -65,7 +61,7 @@ export function GitHubStats() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="rounded-3xl bg-[var(--bg-secondary)] border border-[var(--border)] p-8 flex flex-col justify-center items-center text-center"
           >
-            <span className="text-5xl font-bold text-[var(--text-primary)] mb-2">{stats?.repos || 0}</span>
+            <span className="text-5xl font-bold text-[var(--text-primary)] mb-2">{stats?.repos ?? '—'}</span>
             <span className="text-[var(--text-secondary)] font-medium">Repositories</span>
           </motion.div>
 
@@ -75,8 +71,8 @@ export function GitHubStats() {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="rounded-3xl bg-[var(--bg-secondary)] border border-[var(--border)] p-8 flex flex-col justify-center items-center text-center"
           >
-            <span className="text-5xl font-bold text-[var(--text-primary)] mb-2">{stats?.stars || 0}</span>
-            <span className="text-[var(--text-secondary)] font-medium">Total Stars</span>
+            <span className="text-5xl font-bold text-[var(--text-primary)] mb-2">{stats?.followers ?? '—'}</span>
+            <span className="text-[var(--text-secondary)] font-medium">Followers</span>
           </motion.div>
 
         </div>
